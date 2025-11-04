@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cuenta regresiva - Congreso</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      text-align: center;
+      padding-top: 50px;
+    }
+    h1 {
+      color: #333;
+    }
+    #countdown {
+      font-size: 2em;
+      color: #0078D7;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Cuenta regresiva para el Congreso</h1>
+  <div id="countdown">Cargando...</div>
+
+  <script>
+    // Fecha del evento: 15 de noviembre de 2025 a las 9:00 AM
+    const eventDate = new Date("November 15, 2025 09:00:00").getTime();
+
+    const countdown = document.getElementById("countdown");
+
+    const updateCountdown = () => {
+      const now = new Date().getTime();
+      const distance = eventDate - now;
+
+      if (distance < 0) {
+        countdown.innerHTML = "¡El evento ha comenzado!";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      countdown.innerHTML = `${days} días, ${hours} horas, ${minutes} minutos, ${seconds} segundos`;
+    };
+
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
